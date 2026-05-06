@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy backend, auth-service, ui, tls, certs
+COPY backend/ ./backend/
+COPY auth-service/ ./auth-service/
+COPY ui.py .
+# --- NEW: Copy the mechanic app ---
+COPY mechanic.py .
+
+COPY tls/ ./tls/
+COPY certs/ ./certs/
+COPY requirements.txt .
+
+# Install dependencies
+# We add psycopg2-binary explicitly here to ensure the mechanic app works
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install psycopg2-binary flask requests
+
+# Expose ports: 5000 (Server), 8000 (Auth), 9000 (UI), 9001 (Mechanic)
+EXPOSE 5000 8000 9000 9001
+
+CMD ["sh", "-c", "python backend/server.py"]

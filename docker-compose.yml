@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  main-app:
+    build:
+      context: .
+      dockerfile: Dockerfile.main
+    container_name: main-app
+    ports:
+      - "5050:5000"
+      - "8000:8000"
+      - "9000:9000"
+      - "9001:9001"
+    networks:
+      - secure-net
+
+  federation-node-1:
+    build:
+      context: .                          # <--- CHANGED: Look at Root
+      dockerfile: federation-node-1/Dockerfile
+    container_name: federation-node-1
+    ports:
+      - "8001:8001"
+    networks:
+      - secure-net
+
+  federation-node-2:
+    build:
+      context: .                          # <--- CHANGED: Look at Root
+      dockerfile: federation-node-2/Dockerfile
+    container_name: federation-node-2
+    ports:
+      - "8002:8002"
+    networks:
+      - secure-net
+
+  federation-node-3:
+    build:
+      context: .                          # <--- CHANGED: Look at Root
+      dockerfile: federation-node-3/Dockerfile
+    container_name: federation-node-3
+    ports:
+      - "8003:8003"
+    networks:
+      - secure-net
+
+networks:
+  secure-net:
+    driver: bridge
